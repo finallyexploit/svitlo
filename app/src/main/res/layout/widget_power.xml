@@ -18,9 +18,9 @@
         android:gravity="center_vertical"
         android:orientation="vertical"
         android:paddingStart="16dp"
-        android:paddingTop="11dp"
+        android:paddingTop="10dp"
         android:paddingEnd="16dp"
-        android:paddingBottom="10dp">
+        android:paddingBottom="9dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -63,7 +63,7 @@
             android:maxLines="1"
             android:text="Є СВІТЛО"
             android:textColor="#FFFFC069"
-            android:textSize="24sp" />
+            android:textSize="22sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -81,7 +81,7 @@
                 android:letterSpacing="-0.02"
                 android:text="1:20"
                 android:textColor="#FFFFFFFF"
-                android:textSize="31sp" />
+                android:textSize="28sp" />
 
             <TextView
                 android:id="@+id/power_countdown_label"
@@ -96,10 +96,19 @@
                 android:textSize="10sp" />
         </LinearLayout>
 
+        <ImageView
+            android:id="@+id/power_timeline"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:layout_marginTop="5dp"
+            android:contentDescription="@null"
+            android:scaleType="fitXY" />
+
         <TextView
             android:id="@+id/power_windows"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="12:00–16:00 · 19:00–24:00"

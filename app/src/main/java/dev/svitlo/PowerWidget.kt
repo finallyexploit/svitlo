@@ -21,7 +21,9 @@ data class PowerModel(
     val windows: String,
     val address: String,
     val background: Int,
-    val accent: Int
+    val accent: Int,
+    val windowList: List<PowerWindow>,
+    val nowMinute: Int
 )
 
 object PowerModelBuilder {
@@ -32,26 +34,26 @@ object PowerModelBuilder {
         val address = Prefs.address(ctx).ifBlank { ctx.getString(R.string.power_address_empty) }
         val label = ctx.getString(R.string.power_widget_label) +
             if (queue.isNotBlank()) " \u00B7 " + queue else ""
+        val minute = now.hour * 60 + now.minute
 
-        val unknown = {
-            PowerModel(
-                label = label,
-                status = ctx.getString(R.string.power_status_unknown),
-                countdown = "",
-                countdownLabel = ctx.getString(R.string.power_open_settings),
-                windows = "",
-                address = address,
-                background = R.drawable.power_unknown,
-                accent = 0xFF9DB4D8.toInt()
-            )
-        }
+        fun unknown(windows: List<PowerWindow> = emptyList()) = PowerModel(
+            label = label,
+            status = ctx.getString(R.string.power_status_unknown),
+            countdown = "",
+            countdownLabel = ctx.getString(R.string.power_open_settings),
+            windows = "",
+            address = address,
+            background = R.drawable.power_unknown,
+            accent = 0xFF9DB4D8.toInt(),
+            windowList = windows,
+            nowMinute = minute
+        )
 
         if (queue.isBlank()) return unknown()
 
         val status = PowerRepo.status(ctx, queue, now)
-        if (!status.hasData) return unknown()
+        if (!status.hasData) return unknown(status.windows)
 
-        val minute = now.hour * 60 + now.minute
         val windowsText = if (status.windows.isNotEmpty()) {
             status.windows.joinToString(" \u00B7 ") { Fmt.hhmm(it.startMin) + "\u2013" + Fmt.hhmm(it.endMin) }
         } else {
@@ -73,7 +75,9 @@ object PowerModelBuilder {
                     windows = windowsText,
                     address = address,
                     background = R.drawable.power_on,
-                    accent = 0xFFFFC069.toInt()
+                    accent = 0xFFFFC069.toInt(),
+                    windowList = status.windows,
+                    nowMinute = minute
                 )
             }
             false -> PowerModel(
@@ -84,9 +88,11 @@ object PowerModelBuilder {
                 windows = windowsText,
                 address = address,
                 background = R.drawable.power_off,
-                accent = 0xFFFF9A9A.toInt()
+                accent = 0xFFFF9A9A.toInt(),
+                windowList = status.windows,
+                nowMinute = minute
             )
-            else -> unknown()
+            else -> unknown(status.windows)
         }
     }
 }
@@ -103,6 +109,10 @@ object PowerWidgetUi {
         views.setTextViewText(R.id.power_countdown_label, model.countdownLabel)
         views.setTextViewText(R.id.power_windows, model.windows)
         views.setTextViewText(R.id.power_address, model.address)
+        views.setImageViewBitmap(
+            R.id.power_timeline,
+            Timeline.day(model.windowList, model.nowMinute, 0xFFFF6B6B.toInt())
+        )
         views.setViewVisibility(
             R.id.power_countdown,
             if (model.countdown.isBlank()) View.GONE else View.VISIBLE
