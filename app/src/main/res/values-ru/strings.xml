@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Свет</string>
+    <string name="power_section">Свет</string>
+
+    <string name="power_widget_label">СВЕТ</string>
+    <string name="power_status_on">СВЕТ ЕСТЬ</string>
+    <string name="power_status_off">СВЕТА НЕТ</string>
+    <string name="power_status_unknown">НЕТ ДАННЫХ</string>
+    <string name="power_to_off">до отключения</string>
+    <string name="power_to_on">до включения</string>
+    <string name="power_no_outages">сегодня без отключений</string>
+    <string name="power_open_settings">коснись, чтобы настроить</string>
+    <string name="power_address_empty">адрес не указан</string>
+
+    <string name="power_config_subtitle">Определим адрес по геолокации</string>
+    <string name="power_config_note">Очередь берётся из официального файла Хмельницкоблэнерго по адресу. График — из ежедневного прогноза ГПВ.</string>
+    <string name="power_address_label">Адрес</string>
+    <string name="power_address_hint">улица, дом</string>
+    <string name="power_queue_label">Очередь (подочередь)</string>
+    <string name="power_queue_guess">дом не найден, взята единственная очередь улицы</string>
+    <string name="power_queue_not_found">Очередь не найдена — укажи вручную</string>
+    <string name="power_locate">Определить по геолокации</string>
+    <string name="power_detecting">Определяю адрес…</string>
+    <string name="power_queues_for_street">На этой улице: %1$s</string>
+    <string name="power_save">Сохранить</string>
+    <string name="power_saved">Сохранено</string>
+    <string name="power_widget_hint">Долгое нажатие на рабочем столе → Виджеты → Свет (4×2).</string>
+
+    <string name="section_language">Язык</string>
+    <string name="lang_ua">Українська</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_system">Как в системе</string>
+    <string name="location_none">Не удалось определить место</string>
+</resources>

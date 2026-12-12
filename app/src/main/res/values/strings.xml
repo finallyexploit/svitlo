@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Світло</string>
+    <string name="power_section">Світло</string>
+
+    <string name="power_widget_label">СВІТЛО</string>
+    <string name="power_status_on">Є СВІТЛО</string>
+    <string name="power_status_off">НЕМАЄ СВІТЛА</string>
+    <string name="power_status_unknown">НЕМАЄ ДАНИХ</string>
+    <string name="power_to_off">до відключення</string>
+    <string name="power_to_on">до включення</string>
+    <string name="power_no_outages">сьогодні без відключень</string>
+    <string name="power_open_settings">торкнись, щоб налаштувати</string>
+    <string name="power_address_empty">адреса не вказана</string>
+
+    <string name="power_config_subtitle">Визначимо адресу за геолокацією</string>
+    <string name="power_config_note">Черга береться з офіційного файлу Хмельницькобленерго за адресою. Графік — зі щоденного прогнозу ГПВ.</string>
+    <string name="power_address_label">Адреса</string>
+    <string name="power_address_hint">вулиця, будинок</string>
+    <string name="power_queue_label">Черга (підчерга)</string>
+    <string name="power_queue_guess">дом не знайдено, взято єдину чергу вулиці</string>
+    <string name="power_queue_not_found">Чергу не знайдено — вкажи вручну</string>
+    <string name="power_locate">Визначити за геолокацією</string>
+    <string name="power_detecting">Визначаю адресу…</string>
+    <string name="power_queues_for_street">На цій вулиці: %1$s</string>
+    <string name="power_save">Зберегти</string>
+    <string name="power_saved">Збережено</string>
+    <string name="power_widget_hint">Довге натискання на робочому столі → Віджети → Світло (4×2).</string>
+
+    <string name="section_language">Мова</string>
+    <string name="lang_ua">Українська</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_system">Як у системі</string>
+    <string name="location_none">Не вдалося визначити місце</string>
+</resources>
