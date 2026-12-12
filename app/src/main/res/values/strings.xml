@@ -25,6 +25,7 @@
     <string name="power_queues_for_street">На цій вулиці: %1$s</string>
     <string name="power_save">Зберегти</string>
     <string name="power_saved">Збережено</string>
+    <string name="power_saved_empty">Збережено. Без адреси виджет покаже «немає даних»</string>
     <string name="power_widget_hint">Довге натискання на робочому столі → Віджети → Світло (4×2).</string>
 
     <string name="section_language">Мова</string>

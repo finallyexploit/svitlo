@@ -2,9 +2,7 @@ package dev.svitlo
 
 import android.Manifest
 import android.app.Activity
-import android.appwidget.AppWidgetManager
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
@@ -26,7 +24,6 @@ import android.widget.Toast
 /** Настройка виджета «Світло»: геолокация → адрес → подочередь. */
 class PowerConfigActivity : Activity() {
 
-    private var widgetId = AppWidgetManager.INVALID_APPWIDGET_ID
     private lateinit var addressField: EditText
     private lateinit var queueField: EditText
     private lateinit var statusView: TextView
@@ -40,9 +37,6 @@ class PowerConfigActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        widgetId = intent?.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
-            ?: AppWidgetManager.INVALID_APPWIDGET_ID
-        setResult(RESULT_CANCELED)
         setContentView(buildUi())
         loadSaved()
         if (savedInstanceState == null) detectLocation()
@@ -268,10 +262,6 @@ class PowerConfigActivity : Activity() {
     private fun save() {
         val address = addressField.text.toString().trim()
         val queue = queueField.text.toString().trim()
-        if (queue.isEmpty()) {
-            Toast.makeText(this, getString(R.string.power_queue_not_found), Toast.LENGTH_SHORT).show()
-            return
-        }
         Prefs.sp(this).edit()
             .putString(Prefs.POWER_ADDRESS, address)
             .putString(Prefs.POWER_CITY, city)
@@ -283,10 +273,12 @@ class PowerConfigActivity : Activity() {
         PowerWidgetUi.refreshAll(this)
         PowerRefresh.refreshIfStale(this, force = true)
 
-        if (widgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
-            setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId))
+        val message = if (queue.isEmpty()) {
+            getString(R.string.power_saved_empty)
+        } else {
+            getString(R.string.power_saved)
         }
-        Toast.makeText(this, getString(R.string.power_saved), Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
         finish()
     }
 

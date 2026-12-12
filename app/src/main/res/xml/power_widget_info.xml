@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:configure="dev.svitlo.PowerConfigActivity"
     android:description="@string/power_section"
     android:initialLayout="@layout/widget_power"
-    android:minHeight="128dp"
+    android:minHeight="132dp"
     android:minWidth="260dp"
     android:previewLayout="@layout/widget_power"
     android:resizeMode="horizontal|vertical"

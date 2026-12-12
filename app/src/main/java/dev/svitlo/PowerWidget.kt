@@ -17,8 +17,7 @@ data class PowerModel(
     val label: String,
     val status: String,
     val countdown: String,
-    val countdownLabel: String,
-    val windows: String,
+    val detail: String,
     val address: String,
     val background: Int,
     val accent: Int,
@@ -40,8 +39,7 @@ object PowerModelBuilder {
             label = label,
             status = ctx.getString(R.string.power_status_unknown),
             countdown = "",
-            countdownLabel = ctx.getString(R.string.power_open_settings),
-            windows = "",
+            detail = ctx.getString(R.string.power_open_settings),
             address = address,
             background = R.drawable.power_unknown,
             accent = 0xFF9DB4D8.toInt(),
@@ -63,16 +61,16 @@ object PowerModelBuilder {
         return when (status.on) {
             true -> {
                 val remaining = if (status.changedAtMinute >= 1440) -1 else status.changedAtMinute - minute
+                val caption = if (remaining > 0) {
+                    ctx.getString(R.string.power_to_off)
+                } else {
+                    ctx.getString(R.string.power_no_outages)
+                }
                 PowerModel(
                     label = label,
                     status = ctx.getString(R.string.power_status_on),
                     countdown = if (remaining > 0) Fmt.countdown(remaining) else "",
-                    countdownLabel = if (remaining > 0) {
-                        ctx.getString(R.string.power_to_off)
-                    } else {
-                        ctx.getString(R.string.power_no_outages)
-                    },
-                    windows = windowsText,
+                    detail = caption + " \u00B7 " + windowsText,
                     address = address,
                     background = R.drawable.power_on,
                     accent = 0xFFFFC069.toInt(),
@@ -84,8 +82,7 @@ object PowerModelBuilder {
                 label = label,
                 status = ctx.getString(R.string.power_status_off),
                 countdown = Fmt.countdown((status.changedAtMinute - minute).coerceAtLeast(0)),
-                countdownLabel = ctx.getString(R.string.power_to_on),
-                windows = windowsText,
+                detail = ctx.getString(R.string.power_to_on) + " \u00B7 " + windowsText,
                 address = address,
                 background = R.drawable.power_off,
                 accent = 0xFFFF9A9A.toInt(),
@@ -106,8 +103,7 @@ object PowerWidgetUi {
         views.setTextViewText(R.id.power_status, model.status)
         views.setTextColor(R.id.power_status, model.accent)
         views.setTextViewText(R.id.power_countdown, model.countdown)
-        views.setTextViewText(R.id.power_countdown_label, model.countdownLabel)
-        views.setTextViewText(R.id.power_windows, model.windows)
+        views.setTextViewText(R.id.power_detail, model.detail)
         views.setTextViewText(R.id.power_address, model.address)
         views.setImageViewBitmap(
             R.id.power_timeline,
